@@ -1,0 +1,12 @@
+/* ==========================================================================
+   JATIN PORTFOLIO - CYBER-NEOBRUTALISM MASTER STYLESHEET
+   Clean modular architecture with scoped feature stylesheets
+   ========================================================================== */
+
+@import url('css/variables.css');
+@import url('css/base.css');
+@import url('css/components.css');
+@import url('css/terminal.css');
+@import url('css/drawing.css');
+@import url('css/resume.css');
+@import url('css/notes.css');

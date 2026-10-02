@@ -1,0 +1,133 @@
+/* DSA Notes Interactive Reader */
+.notes-modal .modal-window {
+  max-width: 950px;
+  max-height: 92vh;
+}
+
+.note-viewer {
+  display: grid;
+  gap: 20px;
+}
+
+.note-header-card {
+  background: #f1f5f9;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.note-meta-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.badge-complexity {
+  background: var(--ink);
+  color: var(--lime);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.badge-tag {
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.note-section-block {
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.note-section-block h4 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.note-section-block p {
+  color: #334155;
+  margin-bottom: 12px;
+}
+
+.code-wrapper {
+  background: #0d1117;
+  border-radius: 8px;
+  border: 2px solid var(--ink);
+  overflow: hidden;
+  margin: 14px 0;
+  position: relative;
+}
+
+.code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 14px;
+  background: #161b22;
+  border-bottom: 1px solid #30363d;
+  color: #8b949e;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.code-lang {
+  color: var(--lime);
+  font-weight: 700;
+}
+
+.btn-copy-code {
+  background: #21262d;
+  color: #c9d1d9;
+  border: 1px solid #30363d;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn-copy-code:hover {
+  background: #30363d;
+  color: #58a6ff;
+}
+
+.code-content {
+  padding: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #e6edf3;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+/* Syntax Highlighting Colors */
+.code-kw { color: #ff7b72; font-weight: 700; }
+.code-fn { color: #d2a8ff; }
+.code-type { color: #79c0ff; }
+.code-comment { color: #8b949e; font-style: italic; }
+.code-str { color: #a5d6ff; }
+.code-num { color: #79c0ff; }
+.code-op { color: #ff7b72; }

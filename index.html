@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JATIN | Backend, Distributed Systems &amp; AI/ML Portfolio</title>
+  <meta name="description" content="2nd-Year CS (AIML) Student at BMU Rohtak. Backend & Distributed Systems Core + Deep AI/ML Specialization. Tier-3 to Top-Tier Engineering Journey.">
+  <meta name="theme-color" content="#0c0f17">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+
+  <!-- Master Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Floating Toast Notification System -->
+<div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+<!-- Quick Action Floating Dock -->
+<aside class="quick-dock" aria-label="Quick Action Dock">
+  <button type="button" class="dock-btn dock-draw" data-tip="Algo Whiteboard" onclick="document.getElementById('whiteboard-section').scrollIntoView({behavior:'smooth'})" aria-label="Open Whiteboard">
+    ✏️
+  </button>
+  <button type="button" class="dock-btn dock-resume open-resume-btn" data-tip="View Resume" aria-label="View Resume">
+    📄
+  </button>
+  <button type="button" class="dock-btn" id="scroll-top-btn" data-tip="Back to Top" aria-label="Scroll to top">
+    ▲
+  </button>
+</aside>
+
+<div class="wrap">
+
+  <!-- Navigation Bar -->
+  <header class="card bar" id="top">
+    <div class="logo-wrap">
+      <a class="logo" href="#top">
+        <span class="nav-avatar"><img src="assets/jatin.jpg" alt="Jatin"></span>
+        <span>JATIN</span>
+        <span class="logo-status" title="Open to SDE Internships"></span>
+      </a>
+    </div>
+
+    <nav aria-label="Main Navigation">
+      <a href="#projects">Projects</a>
+      <a href="#whiteboard-section">Whiteboard</a>
+      <a href="#resume" class="open-resume-btn">Resume</a>
+      <a href="#skills">Skills &amp; Learning</a>
+      <a href="#journey">Journey</a>
+      <a href="#notes">DSA Notes</a>
+      <a href="#education">Education</a>
+      <a class="cta" href="#contact">Contact</a>
+    </nav>
+
+    <div class="bar-tools">
+      <button type="button" id="sfx-toggle-btn" class="hud-btn" title="Toggle Futuristic Audio SFX">
+        <span>🔊</span> SFX: ON
+      </button>
+      <span class="date" id="date">Loading...</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" aria-label="Hero Introduction">
+      <div class="card intro tilt-card">
+        <div class="intro-badge">
+          <span class="live-dot"></span>
+          <span>AVAILABLE FOR PAID SDE INTERNSHIPS</span>
+        </div>
+        <h1>Hi, I'm JATIN.<br>Architecting Distributed Backends &amp; Deep AI/ML Systems.</h1>
+        <p>
+          2nd-year CS student specializing in <mark class="cyan">AIML</mark> at <mark class="sun">BMU Rohtak</mark>. 
+          Dedicated to building deep, verifiable engineering work — from low-level <mark>C++</mark> memory profilers and concurrent banking simulators to scalable event-driven backends and production RAG pipelines. 
+          Driven by the conviction that <em>provable evidence beats pedigree</em> when the code is strong enough.
+        </p>
+
+        <div class="hero-actions">
+          <a class="open" href="#contact">⚡ Open to a Paid SDE Internship</a>
+          <button type="button" class="btn btn-cyan btn-pill open-resume-btn">📄 View Resume</button>
+          <a href="#whiteboard-section" class="btn btn-lime btn-pill">🎨 Algo Whiteboard</a>
+        </div>
+      </div>
+
+      <!-- Score & Profile Card with Futuristic Cyber Avatar -->
+      <aside class="card score tilt-card" aria-label="Key Engineer Telemetry">
+        <div class="profile-top">
+          <!-- Cyber Holographic Avatar Unit -->
+          <div class="cyber-avatar-frame" id="hero-avatar" title="JATIN // Systems & AIML Operator (Click for Hologram Pulse)">
+            <div class="cyber-radar-ring"></div>
+            <div class="cyber-avatar-inner">
+              <div class="cyber-laser-beam"></div>
+              <div class="cyber-holo-mesh"></div>
+              <img src="assets/jatin.jpg" alt="Jatin" class="cyber-avatar-img">
+            </div>
+            <div class="cyber-hud-corner tl"></div>
+            <div class="cyber-hud-corner tr"></div>
+            <div class="cyber-hud-corner bl"></div>
+            <div class="cyber-hud-corner br"></div>
+            <div class="cyber-avatar-live-badge">
+              <span class="badge-dot"></span> LIVE
+            </div>
+          </div>
+
+          <div class="profile-info">
+            <h3>JATIN</h3>
+            <p>BMU Rohtak • 2nd Year</p>
+            <p style="color:var(--cyan); font-weight:700;">Specialization: AIML</p>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat-item">
+            <b>BACKEND &amp; DISTRIBUTED</b>
+            <span>Core focus: Node.js/TS, PostgreSQL, Redis, Kafka, Docker &amp; AWS</span>
+          </div>
+          <div class="stat-item">
+            <b>C++ &amp; SYSTEMS DEPTH</b>
+            <span>Memory profilers, concurrency, LLD patterns &amp; OS internals</span>
+          </div>
+          <div class="stat-item">
+            <b>AI/ML SPECIALIZATION</b>
+            <span>Vector databases (pgvector), text embeddings &amp; production RAG systems</span>
+          </div>
+          <div class="stat-item">
+            <b style="color:var(--sun);">TIER-3 TO TOP-TIER</b>
+            <span>Verifiable code reviewers can run, contest ratings &amp; merged PRs</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Cyber HUD Terminal -->
+    <section class="card term" aria-label="Interactive Cyber Terminal">
+      <div class="term-top">
+        <div class="term-dots">
+          <i></i><i></i><i></i>
+        </div>
+        <div class="term-title">
+          <span>guest@jatin-os:~</span>
+          <span class="term-badge">ACTIVE v2.0</span>
+        </div>
+        <div class="term-actions">
+          <button type="button" id="term-clear-btn" class="term-btn-mini">Clear</button>
+        </div>
+      </div>
+
+      <div id="out" aria-live="polite">
+        <div class="term-welcome">⚡ Welcome to JATIN Engineering OS. Type commands below or click quick tags.</div>
+        <div class="term-hint">Quick commands: type "help", "about", "philosophy", "skills", "projects", "resume", "draw", or "clear". Press Tab to autocomplete.</div>
+      </div>
+
+      <div class="term-quick-cmds">
+        <span style="font-size:0.75rem; color:#64748b; margin-right:4px; align-self:center;">QUICK:</span>
+        <button type="button" class="term-chip" data-cmd="help">help</button>
+        <button type="button" class="term-chip" data-cmd="about">about</button>
+        <button type="button" class="term-chip" data-cmd="philosophy">philosophy</button>
+        <button type="button" class="term-chip" data-cmd="skills">skills</button>
+        <button type="button" class="term-chip" data-cmd="projects">projects</button>
+        <button type="button" class="term-chip" data-cmd="resume">resume</button>
+        <button type="button" class="term-chip" data-cmd="draw">draw</button>
+        <button type="button" class="term-chip" data-cmd="stats">stats</button>
+        <button type="button" class="term-chip" data-cmd="matrix">matrix</button>
+      </div>
+
+      <form id="tf">
+        <label for="cmd">guest@jatin:~$</label>
+        <input id="cmd" autocomplete="off" spellcheck="false" placeholder="Type a command (try 'philosophy' or 'projects')...">
+      </form>
+    </section>
+
+    <!-- Featured Projects Section with Interactive Filtering -->
+    <section id="projects" aria-label="Projects Showcase">
+      <div class="label-wrap">
+        <h2 class="label">🚀 Featured Projects</h2>
+        <span class="label-sub">BUILT PROGRESSIVELY ALONGSIDE DEEP CURRICULUM</span>
+      </div>
+
+      <div style="background:#fff; border:2px dashed var(--ink); border-radius:var(--radius-sm); padding:12px 18px; margin-bottom:20px; font-size:0.95rem; color:#334155;">
+        💡 <strong>Curriculum &amp; Milestone Builds:</strong> Each system below is architected and built progressively alongside deep focus blocks in low-level C++, OS concurrency, distributed backend architecture, and dedicated AI/ML specialization.
+      </div>
+
+      <div class="filter-tabs">
+        <button type="button" class="filter-btn active" data-filter="all">All Projects (7)</button>
+        <button type="button" class="filter-btn" data-filter="C++ &amp; Systems">C++ &amp; Systems (3)</button>
+        <button type="button" class="filter-btn" data-filter="Backend &amp; Distributed">Backend &amp; Distributed (3)</button>
+        <button type="button" class="filter-btn" data-filter="AI/ML Specialization">AI/ML Specialization (1)</button>
+      </div>
+
+      <div class="grid2">
+        <!-- Project 1: Memory Profiler -->
+        <article class="card p1 project-card tilt-card" data-category="C++ &amp; Systems">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <h3>Custom C++ Memory Profiler &amp; Leak Detector</h3>
+            <span style="background:var(--ink); color:var(--lime); padding:2px 8px; border-radius:4px; font-family:var(--font-mono); font-size:0.75rem; font-weight:700; white-space:nowrap;">C++ CORE</span>
+          </div>
+          <div style="margin:6px 0; font-size:0.8rem; font-family:var(--font-mono); color:#1e293b; background:rgba(0,0,0,0.06); padding:2px 8px; border-radius:4px; display:inline-block;">
+            🛠️ <em>Built alongside C++ Memory Model &amp; RAII</em>
+          </div>
+          <p>Low-level C++ profiler globally overriding new/delete to inspect heap/stack allocations, track live memory layout, and catch memory leaks at runtime.</p>
+          <div class="tags">
+            <span>C++20</span>
+            <span>RAII</span>
+            <span>Pointers</span>
+            <span>Memory Model</span>
+            <span>Leak Detection</span>
+          </div>
+          <div class="links">
+            <button type="button" class="btn open-project-modal-btn" data-project="p1">🔍 Inspect Architecture</button>
+            <a href="https://github.com/jatinjangra123beep" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+
+        <!-- Project 2: CLI File Browser -->
+        <article class="card p2 project-card tilt-card" data-category="C++ &amp; Systems">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <h3>CLI Hierarchical File Browser &amp; Search</h3>
+            <span style="background:var(--ink); color:#fff; padding:2px 8px; border-radius:4px; font-family:var(--font-mono); font-size:0.75rem; font-weight:700; white-space:nowrap;">TREES &amp; CLI</span>
+          </div>
+          <div style="margin:6px 0; font-size:0.8rem; font-family:var(--font-mono); color:#1e293b; background:rgba(0,0,0,0.06); padding:2px 8px; border-radius:4px; display:inline-block;">
+            🛠️ <em>Built alongside Trees, Heaps &amp; Serialization</em>
+          </div>
+          <p>High-efficiency terminal filesystem exploration tool built in C++ featuring in-memory N-ary tree serialization, regex indexing, and sub-millisecond Trie lookups.</p>
+          <div class="tags">
+            <span>C++</span>
+            <span>N-ary Trees</span>
+            <span>Trie</span>
+            <span>Regex</span>
+            <span>CLI Architecture</span>
+          </div>
+          <div class="links">
+            <button type="button" class="btn open-project-modal-btn" data-project="p2">🔍 Inspect Architecture</button>
+            <a href="https://github.com/jatinjangra123beep" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+
+        <!-- Project 3: Banking Simulator -->
+        <article class="card p3 project-card tilt-card" data-category="C++ &amp; Systems">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <h3>Multi-Threaded Banking System Simulator</h3>
+            <span style="background:var(--ink); color:var(--sun); padding:2px 8px; border-radius:4px; font-family:var(--font-mono); font-size:0.75rem; font-weight:700; white-space:nowrap;">CONCURRENCY</span>
+          </div>
+          <div style="margin:6px 0; font-size:0.8rem; font-family:var(--font-mono); color:#1e293b; background:rgba(0,0,0,0.06); padding:2px 8px; border-radius:4px; display:inline-block;">
+            🛠️ <em>Built alongside OS Concurrency &amp; LLD Patterns</em>
+          </div>
+          <p>High-concurrency banking transaction engine in modern C++ with hierarchical mutex locking, circular wait deadlock elimination, and thread-pooled execution.</p>
+          <div class="tags">
+            <span>C++</span>
+            <span>Multithreading</span>
+            <span>Mutexes</span>
+            <span>Deadlock Prevention</span>
+            <span>LLD</span>
+          </div>
+          <div class="links">
+            <button type="button" class="btn open-project-modal-btn" data-project="p3">🔍 Inspect Architecture</button>
+            <a href="https://github.com/jatinjangra123beep" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+
+        <!-- Project 4: Log Ingestion -->
+        <article class="card p4 project-card tilt-card" data-category="Backend &amp; Distributed">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <h3>Distributed Log Ingestion Engine</h3>
+            <span style="background:var(--ink); color:var(--cyan); padding:2px 8px; border-radius:4px; font-family:var(--font-mono); font-size:0.75rem; font-weight:700; white-space:nowrap;">BACKEND CORE</span>
+          </div>
+          <div style="margin:6px 0; font-size:0.8rem; font-family:var(--font-mono); color:#1e293b; background:rgba(0,0,0,0.06); padding:2px 8px; border-radius:4px; display:inline-block;">
+            🛠️ <em>Built alongside Networking &amp; PostgreSQL Optimization</em>
+          </div>
+          <p>High-throughput log ingestion pipeline in Node.js, TypeScript, and PostgreSQL with event loop non-blocking I/O, bulk writes, and EXPLAIN ANALYZE-tuned indexes.</p>
+          <div class="tags">
+            <span>Node.js</span>
+            <span>TypeScript</span>
+            <span>PostgreSQL</span>
+            <span>REST APIs</span>
+            <span>Indexing</span>
+          </div>
+          <div class="links">
+            <button type="button" class="btn open-project-modal-btn" data-project="p4">🔍 Inspect Architecture</button>
+            <a href="https://github.com/jatinjangra123beep" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+
+        <!-- Project 5: Multi-Tenant E-Commerce API -->
+        <article class="card p1 project-card tilt-card" data-category="Backend &amp; Distributed">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <h3>Multi-Tenant E-Commerce Core API</h3>
+            <span style="background:var(--ink); color:var(--lime); padding:2px 8px; border-radius:4px; font-family:var(--font-mono); font-size:0.75rem; font-weight:700; white-space:nowrap;">AUTH &amp; DOCKER</span>
+          </div>
+          <div style="margin:6px 0; font-size:0.8rem; font-family:var(--font-mono); color:#1e293b; background:rgba(0,0,0,0.06); padding:2px 8px; border-radius:4px; display:inline-block;">
+            🛠️ <em>Built alongside Auth, Redis &amp; Containerization</em>
+          </div>
+          <p>Containerized production backend with RBAC, JWT refresh token rotation with sliding sessions, Redis caching with stampede mitigation, and multi-stage Docker builds.</p>
+          <div class="tags">
+            <span>TypeScript</span>
+            <span>Redis</span>
+            <span>Docker</span>
+            <span>JWT</span>
+            <span>PostgreSQL</span>
+          </div>
+          <div class="links">
+            <button type="button" class="btn open-project-modal-btn" data-project="p5">🔍 Inspect Architecture</button>
+            <a href="https://github.com/jatinjangra123beep" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+
+        <!-- Project 6: Real-Time Streaming Analytics -->
+        <article class="card p3 project-card tilt-card" data-category="Backend &amp; Distributed">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <h3>Real-Time Streaming Analytics Platform</h3>
+            <span style="background:var(--ink); color:var(--sun); padding:2px 8px; border-radius:4px; font-family:var(--font-mono); font-size:0.75rem; font-weight:700; white-space:nowrap;">KAFKA &amp; STREAMING</span>
+          </div>
+          <div style="margin:6px 0; font-size:0.8rem; font-family:var(--font-mono); color:#1e293b; background:rgba(0,0,0,0.06); padding:2px 8px; border-radius:4px; display:inline-block;">
+            🛠️ <em>Built alongside System Design &amp; Event-Driven Architecture</em>
+          </div>
+          <p>Scalable event streaming platform using Apache Kafka producer-consumers, worker processing pools, Redis rolling time-window aggregations, and PostgreSQL persistence.</p>
+          <div class="tags">
+            <span>Kafka</span>
+            <span>Distributed Systems</span>
+            <span>Redis</span>
+            <span>Event-Driven</span>
+            <span>Scalability</span>
+          </div>
+          <div class="links">
+            <button type="button" class="btn open-project-modal-btn" data-project="p6">🔍 Inspect Architecture</button>
+            <a href="https://github.com/jatinjangra123beep" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+
+        <!-- Project 7: Intelligent Document Search (RAG) -->
+        <article class="card p4 project-card tilt-card" data-category="AI/ML Specialization">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <h3>Intelligent Document Search Engine (RAG)</h3>
+            <span style="background:var(--ink); color:var(--cyan); padding:2px 8px; border-radius:4px; font-family:var(--font-mono); font-size:0.75rem; font-weight:700; white-space:nowrap;">AI/ML DEEP DIVE</span>
+          </div>
+          <div style="margin:6px 0; font-size:0.8rem; font-family:var(--font-mono); color:#1e293b; background:rgba(0,0,0,0.06); padding:2px 8px; border-radius:4px; display:inline-block;">
+            🛠️ <em>Built alongside Dedicated AI/ML Specialization Block</em>
+          </div>
+          <p>Production RAG platform: document processing → dense semantic text embeddings → PostgreSQL pgvector similarity search → authenticated conversational API.</p>
+          <div class="tags">
+            <span>Python</span>
+            <span>RAG</span>
+            <span>Embeddings</span>
+            <span>pgvector</span>
+            <span>Vector DB</span>
+            <span>LLMs</span>
+          </div>
+          <div class="links">
+            <button type="button" class="btn open-project-modal-btn" data-project="p7">🔍 Inspect Architecture</button>
+            <a href="https://github.com/jatinjangra123beep" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Algorithmic Whiteboard / Drawing Board Section -->
+    <section id="whiteboard-section" aria-label="Algorithmic Whiteboard">
+      <div class="label-wrap">
+        <h2 class="label">🎨 Algorithmic Whiteboard &amp; Scratchpad</h2>
+        <span class="label-sub">INTERACTIVE CANVAS • MOUSE &amp; TOUCH</span>
+      </div>
+
+      <div class="drawing-container">
+        <!-- Whiteboard Toolbar -->
+        <div class="drawing-toolbar">
+          <div class="tool-group">
+            <span class="tool-label">Tools:</span>
+            <button type="button" class="tool-btn draw-tool-btn active" data-tool="pen" title="Fine Pen">✏️</button>
+            <button type="button" class="tool-btn draw-tool-btn" data-tool="glow" title="Cyber Neon Glow Marker">✨</button>
+            <button type="button" class="tool-btn draw-tool-btn" data-tool="line" title="Straight Line">📏</button>
+            <button type="button" class="tool-btn draw-tool-btn" data-tool="node" title="Stamp DSA Graph Node">⚪</button>
+            <button type="button" class="tool-btn draw-tool-btn" data-tool="eraser" title="Eraser">🧹</button>
+          </div>
+
+          <div class="tool-group">
+            <span class="tool-label">Palette:</span>
+            <div class="color-picker-wrap">
+              <span class="color-swatch draw-color-swatch active" data-color="#b4f728" style="background:#b4f728;" title="Neon Lime"></span>
+              <span class="color-swatch draw-color-swatch" data-color="#00f0ff" style="background:#00f0ff;" title="Cyber Cyan"></span>
+              <span class="color-swatch draw-color-swatch" data-color="#ffbe1a" style="background:#ffbe1a;" title="Sun Yellow"></span>
+              <span class="color-swatch draw-color-swatch" data-color="#ff3b5c" style="background:#ff3b5c;" title="Neon Red"></span>
+              <span class="color-swatch draw-color-swatch" data-color="#8e54e9" style="background:#8e54e9;" title="Electric Violet"></span>
+              <span class="color-swatch draw-color-swatch" data-color="#ffffff" style="background:#ffffff;" title="Clean White"></span>
+            </div>
+          </div>
+
+          <div class="tool-group">
+            <span class="tool-label">Size:</span>
+            <div class="size-selector">
+              <button type="button" class="size-btn draw-size-btn" data-size="2" title="Fine (2px)"><span class="size-dot" style="width:4px; height:4px;"></span></button>
+              <button type="button" class="size-btn draw-size-btn active" data-size="5" title="Medium (5px)"><span class="size-dot" style="width:8px; height:8px;"></span></button>
+              <button type="button" class="size-btn draw-size-btn" data-size="10" title="Thick (10px)"><span class="size-dot" style="width:12px; height:12px;"></span></button>
+              <button type="button" class="size-btn draw-size-btn" data-size="20" title="Heavy (20px)"><span class="size-dot" style="width:16px; height:16px;"></span></button>
+            </div>
+          </div>
+
+          <div class="tool-group">
+            <span class="tool-label">Grid:</span>
+            <select id="draw-grid-select" style="font-family:var(--font-mono); font-size:0.85rem; padding:4px 8px; border:2px solid var(--ink); border-radius:4px; background:#fff; cursor:pointer;">
+              <option value="bg-dark-grid">Dark Matrix Grid</option>
+              <option value="bg-dot-matrix">Dot Matrix</option>
+              <option value="bg-graph-paper">Graph Paper</option>
+              <option value="bg-clean-dark">Pitch Dark</option>
+            </select>
+          </div>
+
+          <div class="tool-group" style="margin-left:auto;">
+            <button type="button" id="draw-tree-template-btn" class="btn btn-sm btn-cyan" title="Load Sample Binary Search Tree Diagram">🌳 BST Template</button>
+            <button type="button" id="draw-undo-btn" class="btn btn-sm" title="Undo last stroke">↩️ Undo</button>
+            <button type="button" id="draw-clear-btn" class="btn btn-sm btn-red" title="Clear board">🗑️ Clear</button>
+            <button type="button" id="draw-save-btn" class="btn btn-sm btn-lime" title="Download Canvas as PNG">💾 Save PNG</button>
+          </div>
+        </div>
+
+        <!-- Canvas Area -->
+        <div class="canvas-wrapper bg-dark-grid">
+          <canvas id="whiteboard-canvas"></canvas>
+        </div>
+
+        <!-- Canvas Telemetry Status Bar -->
+        <div class="drawing-status-bar">
+          <div class="canvas-info">
+            <span class="canvas-badge">READY</span>
+            <span>Mode: Quadratic Bezier Smooth Draw</span>
+            <span>• Touch &amp; Stylus Enabled</span>
+          </div>
+          <div id="draw-coords">X: 0 | Y: 0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resume Spotlight Section -->
+    <section id="resume" aria-label="Resume Spotlight">
+      <div class="card intro tilt-card" style="background:#ffffff; border-color:var(--ink);">
+        <div class="label-wrap" style="margin-bottom:12px; width:100%;">
+          <h2 class="label" style="background:var(--cyan);">📄 Curriculum Vitae / Resume</h2>
+          <span class="label-sub" style="background:var(--ink); color:var(--cyan); box-shadow:3px 3px 0 var(--cyan);">ATS OPTIMIZED</span>
+        </div>
+        <p style="font-size:1.15rem; color:#1e293b;">
+          Looking for a <strong>high-impact SDE Intern</strong> with solid C++ foundations, deep systems curiosity, distributed backend capabilities, and dedicated AI/ML engineering? 
+          Access my complete interactive resume or download the clean ATS printable format.
+        </p>
+
+        <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:8px;">
+          <button type="button" class="btn btn-primary btn-pill open-resume-btn">🔍 Open Interactive Resume</button>
+          <button type="button" class="btn btn-lime btn-pill" onclick="if(window.resumeModal){window.resumeModal.open(); setTimeout(()=>window.print(), 300);}">🖨️ Download / Print PDF</button>
+          <button type="button" class="btn btn-pill copy-email-trigger" data-email="jatin.dev@example.com">📫 Copy Recruiter Email</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section: Key Points & Currently Learning -->
+    <section id="skills" aria-label="Skills and Technical Arsenal">
+      <div class="label-wrap">
+        <h2 class="label">🛠️ Technical Stack &amp; Active Learning</h2>
+        <span class="label-sub">CORE COMPETENCIES</span>
+      </div>
+
+      <div class="grid3">
+        <!-- Card 1: Core & Problem Solving -->
+        <div class="card tilt-card">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+            <span style="font-size:1.6rem;">⚡</span>
+            <h3>Core &amp; Problem Solving</h3>
+          </div>
+          <p>Language foundations and algorithmic problem-solving rigor.</p>
+          <div class="tags">
+            <span>Modern C++ (C++17/20)</span>
+            <span>STL Mastery</span>
+            <span>RAII &amp; Smart Pointers</span>
+            <span>Algorithmic Problem Solving</span>
+            <span>Codeforces Weekly Contests</span>
+            <span>LeetCode Practice</span>
+            <span>Linux CLI &amp; Git Mastery</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Systems Depth -->
+        <div class="card tilt-card">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+            <span style="font-size:1.6rem;">🏛️</span>
+            <h3>Systems Depth &amp; LLD</h3>
+          </div>
+          <p>The engineering depth that separates real engineers from tutorial followers.</p>
+          <div class="tags">
+            <span>Operating Systems (Processes &amp; Threads)</span>
+            <span>Concurrency &amp; Mutex Locking</span>
+            <span>Virtual Memory &amp; Paging</span>
+            <span>DBMS &amp; Relational Algebra</span>
+            <span>Low-Level Design (SOLID)</span>
+            <span>Design Patterns (Factory, Observer)</span>
+            <span>Networking (TCP/IP, HTTP/S)</span>
+          </div>
+        </div>
+
+        <!-- Card 3: Currently Learning & Building Toward -->
+        <div class="card p1 tilt-card" style="border-color:var(--ink);">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+            <span style="font-size:1.6rem;">🚀</span>
+            <h3>Currently Learning</h3>
+          </div>
+          <p><strong>Active focus blocks being absorbed and built in code right now:</strong></p>
+          <div class="tags">
+            <span style="background:var(--ink); color:var(--lime);">Node.js &amp; TypeScript APIs</span>
+            <span style="background:var(--ink); color:var(--lime);">PostgreSQL EXPLAIN ANALYZE</span>
+            <span style="background:var(--ink); color:var(--lime);">Redis Caching &amp; Redlock</span>
+            <span style="background:var(--ink); color:var(--lime);">Docker Multi-Stage Builds</span>
+            <span style="background:var(--ink); color:var(--lime);">Apache Kafka Event Streaming</span>
+            <span style="background:var(--ink); color:var(--lime);">Vector DBs (pgvector) &amp; RAG</span>
+            <span style="background:var(--ink); color:var(--lime);">Open Source PR Contributions</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Journey Section: Tier-3 to Top-Tier -->
+    <section id="journey" aria-label="Engineering Journey">
+      <div class="label-wrap">
+        <h2 class="label">🛤️ The Engineering Journey</h2>
+        <span class="label-sub">TIER-3 TO TOP-TIER</span>
+      </div>
+      <ol class="card steps">
+        <li>
+          <b>11th &amp; 12th Grade: Non-Medical &amp; Passion for Physics &amp; CS</b>
+          Fascinated by computer science and mechanics. Focused on hands-on exploration and engineering intuition rather than surface-level rote memorization.
+        </li>
+        <li>
+          <b>College: Bachelors in CS (Spec: AIML) @ BMU Rohtak</b>
+          Started university and found a genuine obsession for low-level systems, C++ memory architecture, and building production-grade software.
+        </li>
+        <li>
+          <b>The Core Strategy: Evidence Beats Pedigree</b>
+          Recognized early that coming from a tier-3 college is a pipeline access hurdle, not a skill ceiling. The strategy: build deep, self-built work with code reviewers can run, contest ratings they can verify, and open source PRs.
+        </li>
+        <li>
+          <b>Sequential Depth Over Rushed Breadth</b>
+          Rejecting shallow tutorials. Progressing systematically: C++ foundations → OS &amp; DBMS systems depth → Node/TS backend core → Distributed systems (Kafka, Redis) → Dedicated AI/ML specialization.
+        </li>
+        <li>
+          <b>Now: Continuous Building &amp; Early Outreach</b>
+          Solving weekly Codeforces contests, building progressive milestone systems, and actively reaching out to engineering teams for paid SDE internships.
+        </li>
+      </ol>
+    </section>
+
+    <!-- DSA Notes Section with Interactive Reader -->
+    <section id="notes" aria-label="DSA Deep Dive Notes">
+      <div class="label-wrap">
+        <h2 class="label">📚 DSA Notes &amp; Patterns</h2>
+        <span class="label-sub">CLICK 'READ' FOR FULL C++ CODE</span>
+      </div>
+      <div class="grid3">
+        <article class="card p1 tilt-card">
+          <h3>Arrays, Two Pointers &amp; Sliding Window</h3>
+          <p>Dutch national flag three-way partitioning, Kadane's dynamic subsegments, and dynamic window expansion/shrinkage.</p>
+          <div class="tags"><span>C++</span><span>Two Pointers</span><span>O(N)</span></div>
+          <div class="links">
+            <button type="button" class="btn open-note-btn" data-note="arrays">📖 Read Notes &amp; Code</button>
+          </div>
+        </article>
+
+        <article class="card tilt-card">
+          <h3>Trees, Graphs &amp; Traversals</h3>
+          <p>Queue-based Level Order BFS, cycle detection in undirected graphs using parents, and recursive DFS tree unwinding.</p>
+          <div class="tags"><span>BFS</span><span>DFS</span><span>Queue</span></div>
+          <div class="links">
+            <button type="button" class="btn open-note-btn" data-note="trees">📖 Read Notes &amp; Code</button>
+          </div>
+        </article>
+
+        <article class="card p3 tilt-card">
+          <h3>Dynamic Programming Master Patterns</h3>
+          <p>The 3-step state framework: express indices, branch choices, optimize 2D state matrices to 1D space vectors.</p>
+          <div class="tags"><span>DP</span><span>0/1 Knapsack</span><span>Space O(W)</span></div>
+          <div class="links">
+            <button type="button" class="btn open-note-btn" data-note="dp">📖 Read Notes &amp; Code</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" aria-label="Academic Education">
+      <div class="label-wrap">
+        <h2 class="label">🎓 Academic Foundation</h2>
+        <span class="label-sub">BMU ROHTAK</span>
+      </div>
+      <div class="card tilt-card" style="background:#ffffff;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h3>Bachelors in Computer Science and Applications</h3>
+            <p style="font-weight:700; color:var(--red); font-size:1.1rem;">BABA MASTHNATH UNIVERSITY (BMU ROHTAK)</p>
+            <p style="color:#64748b; font-family:var(--font-mono); font-size:0.9rem;">Specialization: Artificial Intelligence &amp; Machine Learning (AIML) • 2024 - 2028 (2nd Year)</p>
+          </div>
+          <span style="background:var(--lime); border:2px solid var(--ink); border-radius:6px; padding:4px 12px; font-weight:700; font-family:var(--font-mono); box-shadow:2px 2px 0 var(--ink);">ACTIVE 2nd YEAR</span>
+        </div>
+
+        <div class="tags" style="margin-top:16px;">
+          <span>Data Structures &amp; Algorithms</span>
+          <span>Object Oriented Programming</span>
+          <span>Database Management Systems</span>
+          <span>Operating Systems</span>
+          <span>Linear Algebra &amp; Vector Calculus</span>
+        </div>
+        <p style="margin-top:8px; color:#334155;">
+          Academic foundation backed by hands-on engineering in low-level C++, systems programming, distributed backend architectures, and machine learning pipelines.
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact Section with Interactive Form -->
+    <section id="contact" class="contact-section" aria-label="Contact Section">
+      <div class="card contact tilt-card">
+        <h2>Let's talk.</h2>
+        <p>Hiring for a paid SDE internship, or want to discuss distributed backend systems, C++ memory profilers, or AI/ML pipelines? Send me a message directly or connect via handles below.</p>
+        
+        <div class="btns">
+          <button type="button" id="copy" class="copy-email-trigger" data-email="jatin.dev@example.com">📋 Copy Recruiter Email</button>
+          <a href="https://github.com/jatinjangra123beep" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com/in/jatinjangra123beep" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://leetcode.com/u/jatinjangra123beep" target="_blank" rel="noopener">LeetCode</a>
+        </div>
+      </div>
+
+      <div class="card contact-form-card tilt-card">
+        <h3 style="margin-bottom:4px;">⚡ Instant Message Dispatch</h3>
+        <p style="color:#64748b; font-size:0.9rem; margin-bottom:12px;">Prefills and routes directly to Jatin's inbox.</p>
+        
+        <form id="contact-form">
+          <div class="form-group">
+            <label for="form-name">Your Name</label>
+            <input type="text" id="form-name" class="form-control" placeholder="e.g. Alex (Engineering Manager)" required>
+          </div>
+
+          <div class="form-group" style="margin-top:10px;">
+            <label for="form-email">Your Email</label>
+            <input type="email" id="form-email" class="form-control" placeholder="alex@company.com" required>
+          </div>
+
+          <div class="form-group" style="margin-top:10px;">
+            <label for="form-message">Message / Opportunity Details</label>
+            <textarea id="form-message" class="form-control" placeholder="Hey Jatin, we have an SDE intern opening for systems and backend engineering..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="margin-top:14px; width:100%;">
+            🚀 Dispatch Message
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-quote">
+      "Code they can run and verify beats pedigree every time."
+    </div>
+    <div>
+      Designed &amp; Architected by JATIN, BMU Rohtak • © <span id="year"></span>. All systems operational.
+    </div>
+  </footer>
+</div>
+
+<!-- ========================================================================
+     MODALS CONTAINER
+     ======================================================================== -->
+
+<!-- 1. Interactive Resume Modal (ATS & Printable) -->
+<div id="resume-modal" class="modal-overlay resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-title">
+  <div class="modal-window">
+    <div class="modal-header">
+      <div class="modal-title" id="resume-title">
+        <span>📄</span> JATIN // CURRICULUM VITAE
+      </div>
+      <button type="button" class="modal-close" id="close-resume-btn" aria-label="Close modal">✕</button>
+    </div>
+
+    <!-- Resume Toolbar -->
+    <div class="resume-toolbar">
+      <div class="resume-tabs">
+        <button type="button" class="resume-tab-btn active" data-tab="all">All Sections</button>
+        <button type="button" class="resume-tab-btn" data-tab="education">Education</button>
+        <button type="button" class="resume-tab-btn" data-tab="skills">Technical Skills</button>
+        <button type="button" class="resume-tab-btn" data-tab="projects">Key Projects</button>
+        <button type="button" class="resume-tab-btn" data-tab="ethos">Engineering Ethos</button>
+      </div>
+
+      <div class="resume-actions">
+        <button type="button" id="copy-resume-summary-btn" class="btn btn-sm btn-cyan">📋 Copy Summary</button>
+        <button type="button" id="print-resume-btn" class="btn btn-sm btn-lime">🖨️ Print / Save PDF</button>
+      </div>
+    </div>
+
+    <!-- Resume Paper Body -->
+    <div class="modal-body">
+      <article class="resume-paper">
+        <header class="resume-header">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px;">
+            <div>
+              <h1 class="resume-name">JATIN</h1>
+              <p class="resume-tagline">Software Development Engineer (SDE) Intern Aspirant • Backend, Systems &amp; AIML</p>
+            </div>
+            <div class="nav-avatar" style="width:68px; height:68px; border-radius:14px; border:2px solid #0f172a; box-shadow:3px 3px 0 #0f172a; flex-shrink:0;">
+              <img src="assets/jatin.jpg" alt="Jatin">
+            </div>
+          </div>
+          <div class="resume-contact-list">
+            <span>📍 BMU Rohtak, Haryana, India</span>
+            <span>✉️ jatin.dev@example.com</span>
+            <span>🔗 github.com/jatinjangra123beep</span>
+            <span>💼 linkedin.com/in/jatinjangra123beep</span>
+            <span>🏆 leetcode.com/u/jatinjangra123beep</span>
+          </div>
+        </header>
+
+        <!-- Summary -->
+        <section class="resume-section" data-section="summary">
+          <h2 class="resume-section-title">Professional Summary</h2>
+          <p style="color:#334155; line-height:1.6;">
+            2nd-year Computer Science student specializing in Artificial Intelligence &amp; Machine Learning at Baba Mastnath University (BMU Rohtak). 
+            Core engineering depth in modern C++ (C++17/20), systems programming, and distributed backend architectures (Node.js/TypeScript, PostgreSQL, Redis, Kafka, Docker). 
+            Passionate about building verifiable, production-grade systems where provable code, clean git repositories, and contest ratings speak louder than pedigree.
+          </p>
+        </section>
+
+        <!-- Education -->
+        <section class="resume-section" data-section="education">
+          <h2 class="resume-section-title">Education</h2>
+          <div class="resume-item">
+            <div class="resume-item-top">
+              <span class="resume-item-title">Baba Mastnath University (BMU Rohtak)</span>
+              <span class="resume-item-date">2024 – 2028 (Expected)</span>
+            </div>
+            <div class="resume-item-sub">Bachelors in Computer Science and Applications (AIML Specialization)</div>
+            <ul class="resume-bullets">
+              <li>Coursework: Data Structures &amp; Algorithms, Object-Oriented Programming (OOP), Database Systems (DBMS), Operating Systems, Linear Algebra.</li>
+              <li>Active problem-solving practitioner: Weekly Codeforces contests and curated LeetCode problem sets.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Technical Skills -->
+        <section class="resume-section" data-section="skills">
+          <h2 class="resume-section-title">Technical Skills</h2>
+          <div class="resume-skills-grid">
+            <div class="resume-skill-group">
+              <b>Core Languages:</b>
+              <p>C++ (C++17/20, STL, RAII), TypeScript, JavaScript, Python, C</p>
+            </div>
+            <div class="resume-skill-group">
+              <b>Systems &amp; CS Fundamentals:</b>
+              <p>Operating Systems (Threads, Concurrency, Virtual Memory), DBMS (PostgreSQL, Indexing), LLD &amp; SOLID</p>
+            </div>
+            <div class="resume-skill-group">
+              <b>Backend &amp; Distributed Systems:</b>
+              <p>Node.js, Express, REST APIs, Redis Caching, Kafka Event Streaming, Docker</p>
+            </div>
+            <div class="resume-skill-group">
+              <b>AI/ML Specialization &amp; Tools:</b>
+              <p>Vector Databases (pgvector), Text Embeddings, RAG Architecture, Git CLI, Linux</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Key Projects -->
+        <section class="resume-section" data-section="projects">
+          <h2 class="resume-section-title">Key Projects (Curriculum Milestone Builds)</h2>
+          
+          <div class="resume-item">
+            <div class="resume-item-top">
+              <span class="resume-item-title">Custom C++ Memory Profiler &amp; Leak Detector</span>
+              <span class="resume-item-date">C++20, RAII, Memory Model</span>
+            </div>
+            <ul class="resume-bullets">
+              <li>Engineered a custom profiler globally overriding new/delete to track allocation patterns and detect leaks at runtime.</li>
+              <li>Employed RAII wrappers and zero-allocation hash tables to prevent recursion during allocation logging.</li>
+            </ul>
+          </div>
+
+          <div class="resume-item">
+            <div class="resume-item-top">
+              <span class="resume-item-title">Multi-Threaded Banking System Simulator</span>
+              <span class="resume-item-date">C++, POSIX Threads, Mutexes, LLD</span>
+            </div>
+            <ul class="resume-bullets">
+              <li>Built a concurrent transaction processing engine eliminating circular wait deadlocks through hierarchical mutex ordering.</li>
+              <li>Implemented a worker thread pool with synchronized task queues for decoupled transfer execution.</li>
+            </ul>
+          </div>
+
+          <div class="resume-item">
+            <div class="resume-item-top">
+              <span class="resume-item-title">Distributed Log Ingestion Engine</span>
+              <span class="resume-item-date">Node.js, TypeScript, PostgreSQL</span>
+            </div>
+            <ul class="resume-bullets">
+              <li>Architected a non-blocking log ingestion pipeline with stream buffering and bulk relational batch inserts.</li>
+              <li>Optimized composite B-Tree indexes using EXPLAIN ANALYZE for rapid range queries across timestamp and severity tags.</li>
+            </ul>
+          </div>
+
+          <div class="resume-item">
+            <div class="resume-item-top">
+              <span class="resume-item-title">Intelligent Document Search Engine (RAG)</span>
+              <span class="resume-item-date">Python, pgvector, Embeddings, RAG</span>
+            </div>
+            <ul class="resume-bullets">
+              <li>Constructed an end-to-end conversational search pipeline: PDF chunking → dense embeddings → pgvector similarity search.</li>
+              <li>Engineered authenticated REST API endpoints with prompt orchestration and context management.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Engineering Ethos -->
+        <section class="resume-section" data-section="ethos">
+          <h2 class="resume-section-title">Engineering Ethos &amp; Strengths</h2>
+          <div class="sports-highlight" style="background:#f0fdf4; border-left-color:var(--emerald);">
+            <p><strong>Verifiable Evidence Over Pedigree:</strong></p>
+            <p>Committed to building deep, self-directed systems code that can be reviewed, tested, and benchmarked. Maintaining regular competitive programming discipline (Codeforces) and targeting meaningful open source contributions to production backend and infrastructure repositories.</p>
+          </div>
+        </section>
+      </article>
+    </div>
+  </div>
+</div>
+
+<!-- 2. DSA Notes Reader Modal -->
+<div id="notes-modal" class="modal-overlay notes-modal" role="dialog" aria-modal="true">
+  <div class="modal-window">
+    <div class="modal-header">
+      <div class="modal-title" id="notes-modal-title">
+        <span>📖</span> DSA Deep Dive Note
+      </div>
+      <button type="button" class="modal-close" id="close-notes-btn" aria-label="Close modal">✕</button>
+    </div>
+    <div class="modal-body" id="notes-modal-body">
+      <!-- Dynamic notes content injected here -->
+    </div>
+  </div>
+</div>
+
+<!-- 3. Project Architecture Inspector Modal -->
+<div id="project-modal" class="modal-overlay" role="dialog" aria-modal="true">
+  <div class="modal-window">
+    <div class="modal-header">
+      <div class="modal-title" id="project-modal-title">
+        <span>🔍</span> Project Architecture
+      </div>
+      <button type="button" class="modal-close" id="close-project-btn" aria-label="Close modal">✕</button>
+    </div>
+    <div class="modal-body" id="project-modal-body">
+      <!-- Dynamic project details injected here -->
+    </div>
+  </div>
+</div>
+
+<!-- Core Modular JavaScript Scripts -->
+<script src="js/audio.js"></script>
+<script src="js/terminal.js"></script>
+<script src="js/drawing.js"></script>
+<script src="js/resume.js"></script>
+<script src="js/notes.js"></script>
+<script src="js/projects.js"></script>
+<script src="js/app.js"></script>
+<script src="main.js"></script>
+
+</body>
+</html>

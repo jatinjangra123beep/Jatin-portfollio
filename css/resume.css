@@ -1,0 +1,239 @@
+/* Interactive Resume & ATS Printable Styles */
+.resume-modal .modal-window {
+  max-width: 900px;
+  max-height: 94vh;
+}
+
+.resume-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f8fafc;
+  padding: 12px 24px;
+  border-bottom: 2px solid #e2e8f0;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.resume-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.resume-tab-btn {
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  padding: 6px 14px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.resume-tab-btn.active {
+  background: var(--lime);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.resume-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Resume Paper Layout */
+.resume-paper {
+  background: #ffffff;
+  color: #1a202c;
+  padding: 36px 40px;
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.resume-header {
+  border-bottom: 3px solid #1a202c;
+  padding-bottom: 20px;
+  margin-bottom: 22px;
+}
+
+.resume-name {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+  line-height: 1.1;
+}
+
+.resume-tagline {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0284c7;
+  margin-top: 4px;
+}
+
+.resume-contact-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: #475569;
+  font-family: var(--font-mono);
+}
+
+.resume-contact-list span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.resume-section {
+  margin-bottom: 24px;
+}
+
+.resume-section-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #0f172a;
+  border-bottom: 2px solid #cbd5e1;
+  padding-bottom: 4px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.resume-section-title::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--red);
+  border-radius: 2px;
+}
+
+.resume-item {
+  margin-bottom: 16px;
+}
+
+.resume-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.resume-item-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #0f172a;
+}
+
+.resume-item-sub {
+  color: #475569;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.resume-item-date {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.resume-bullets {
+  list-style: square;
+  padding-left: 20px;
+  margin-top: 6px;
+  font-size: 0.95rem;
+  color: #334155;
+  display: grid;
+  gap: 4px;
+}
+
+.resume-bullets li {
+  line-height: 1.45;
+}
+
+.resume-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.resume-skill-group {
+  background: #f8fafc;
+  padding: 10px 14px;
+  border-radius: 6px;
+  border-left: 3px solid #0284c7;
+}
+
+.resume-skill-group b {
+  display: block;
+  font-size: 0.9rem;
+  color: #0f172a;
+  margin-bottom: 2px;
+}
+
+.resume-skill-group p {
+  font-size: 0.88rem;
+  color: #475569;
+}
+
+/* Engineering Ethos Highlight */
+.sports-highlight {
+  background: #fffbeb;
+  border: 1px solid #fef3c7;
+  border-left: 4px solid var(--sun);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin-top: 8px;
+  font-size: 0.9rem;
+}
+
+/* ATS Print Stylesheet */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .resume-modal,
+  .resume-modal .modal-window,
+  .resume-paper,
+  .resume-paper * {
+    visibility: visible;
+  }
+  .resume-modal {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: auto;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+  }
+  .resume-modal .modal-window {
+    border: none;
+    box-shadow: none;
+    max-width: 100%;
+    transform: none !important;
+  }
+  .modal-header,
+  .resume-toolbar,
+  .quick-dock,
+  .bar {
+    display: none !important;
+  }
+  .resume-paper {
+    padding: 0;
+    box-shadow: none;
+  }
+}

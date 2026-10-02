@@ -1,0 +1,54 @@
+:root {
+  /* Color Palette - Neo-Brutalist Cyberpunk */
+  --ink: #0c0f17;
+  --ink-soft: #232938;
+  --paper: #ffffff;
+  --paper-soft: #f4f6fa;
+  --lime: #b4f728;
+  --sun: #ffbe1a;
+  --red: #ff3b5c;
+  --cyan: #00f0ff;
+  --violet: #8e54e9;
+  --emerald: #10b981;
+  --mat: #092c20;
+  --mat-dark: #051610;
+
+  /* Neobrutalist Geometry & Shadows */
+  --border-thick: 3px solid var(--ink);
+  --border-thin: 2px solid var(--ink);
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+  
+  --shadow-sm: 3px 3px 0 var(--ink);
+  --shadow-md: 6px 6px 0 var(--ink);
+  --shadow-lg: 10px 10px 0 var(--ink);
+  --shadow-press: 1px 1px 0 var(--ink);
+  --shadow-paper: 6px 6px 0 var(--paper);
+  --shadow-lime: 6px 6px 0 var(--lime);
+  --shadow-cyan: 6px 6px 0 var(--cyan);
+
+  /* Cyber Glows */
+  --glow-cyan: 0 0 25px rgba(0, 240, 255, 0.45);
+  --glow-lime: 0 0 25px rgba(180, 247, 40, 0.45);
+  --glow-red: 0 0 25px rgba(255, 59, 92, 0.45);
+
+  /* Fonts */
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+
+  /* Transitions */
+  --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-theme="cyber"] {
+  --mat: #090c13;
+  --mat-dark: #030508;
+  --paper: #161c28;
+  --paper-soft: #1e2638;
+  --ink: #f0f4fc;
+  --shadow-md: 6px 6px 0 var(--cyan);
+}

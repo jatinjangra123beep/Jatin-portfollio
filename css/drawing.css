@@ -1,0 +1,200 @@
+/* Algorithmic Whiteboard / Drawing Board */
+.drawing-container {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: var(--border-thick);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.drawing-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background: #f1f5f9;
+  border-bottom: var(--border-thick);
+}
+
+.tool-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tool-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-right: 4px;
+}
+
+.tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: var(--border-thick);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: transform 0.1s, box-shadow 0.1s, background 0.15s;
+  font-size: 1.1rem;
+}
+
+.tool-btn:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.tool-btn.active {
+  background: var(--lime);
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+/* Color Swatches */
+.color-picker-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.color-swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.color-swatch:hover {
+  transform: scale(1.2);
+}
+
+.color-swatch.active {
+  box-shadow: 0 0 0 3px var(--ink);
+  transform: scale(1.15);
+}
+
+/* Brush Size Selector */
+.size-selector {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.size-btn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.size-btn.active {
+  background: var(--sun);
+}
+
+.size-dot {
+  background: var(--ink);
+  border-radius: 50%;
+}
+
+/* Canvas Area */
+.canvas-wrapper {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  background: #0f141f;
+  cursor: crosshair;
+  overflow: hidden;
+  touch-action: none;
+}
+
+/* Canvas Background Patterns */
+.canvas-wrapper.bg-dark-grid {
+  background-color: #0d1117;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.canvas-wrapper.bg-dot-matrix {
+  background-color: #0b0f19;
+  background-image: radial-gradient(rgba(0, 240, 255, 0.25) 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+}
+
+.canvas-wrapper.bg-graph-paper {
+  background-color: #ffffff;
+  background-image: 
+    linear-gradient(#e2e8f0 1px, transparent 1px),
+    linear-gradient(90deg, #e2e8f0 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.canvas-wrapper.bg-clean-dark {
+  background-color: #0f172a;
+}
+
+#whiteboard-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Drawing Footer / Status */
+.drawing-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 18px;
+  background: #182030;
+  color: #94a3b8;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  border-top: var(--border-thick);
+}
+
+.canvas-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.canvas-badge {
+  color: var(--lime);
+  background: rgba(180, 247, 40, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(180, 247, 40, 0.3);
+}
+
+/* Fullscreen Whiteboard Modal */
+.whiteboard-modal .modal-window {
+  max-width: 95vw;
+  height: 92vh;
+}
+
+.whiteboard-modal .canvas-wrapper {
+  height: calc(92vh - 140px);
+}

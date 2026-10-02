@@ -1,0 +1,180 @@
+/* Cyber Terminal */
+.term {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: var(--shadow-lime);
+  font: 500 0.95rem/1.6 var(--font-mono);
+  padding: 0;
+  border-radius: var(--radius-md);
+  border: var(--border-thick);
+  overflow: hidden;
+  position: relative;
+}
+
+.term-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: #181d28;
+  color: var(--paper);
+  border-bottom: var(--border-thick);
+  font-weight: 700;
+  user-select: none;
+}
+
+.term-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.term-dots i {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  display: inline-block;
+}
+
+.term-dots i:nth-child(1) { background: var(--red); }
+.term-dots i:nth-child(2) { background: var(--sun); }
+.term-dots i:nth-child(3) { background: var(--lime); }
+
+.term-title {
+  margin: 0 auto;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  color: #a0aec0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.term-badge {
+  background: rgba(180, 247, 40, 0.15);
+  color: var(--lime);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  border: 1px solid var(--lime);
+}
+
+.term-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.term-btn-mini {
+  background: transparent;
+  border: 1px solid #4a5568;
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  transition: all 0.15s;
+}
+
+.term-btn-mini:hover {
+  background: #2d3748;
+  color: #fff;
+  border-color: var(--cyan);
+}
+
+#out {
+  padding: 18px 22px 6px;
+  white-space: pre-wrap;
+  max-height: 280px;
+  min-height: 120px;
+  overflow-y: auto;
+  line-height: 1.55;
+  color: #e2e8f0;
+}
+
+.term-welcome {
+  color: #94a3b8;
+  margin-bottom: 8px;
+}
+
+.term-hint {
+  color: var(--sun);
+  font-weight: 700;
+}
+
+.term-out-cmd {
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+.term-out-success {
+  color: var(--lime);
+}
+
+.term-out-error {
+  color: var(--red);
+}
+
+.term-out-key {
+  color: var(--sun);
+  font-weight: 700;
+}
+
+#tf {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 22px 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+#tf label {
+  color: var(--lime);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+#cmd {
+  flex: 1;
+  background: none;
+  border: none;
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 600;
+  outline: none;
+  caret-color: var(--lime);
+}
+
+.term-quick-cmds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 22px 12px;
+  background: rgba(0, 0, 0, 0.2);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.term-chip {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #cbd5e1;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.term-chip:hover {
+  background: var(--lime);
+  color: var(--ink);
+  border-color: var(--lime);
+  font-weight: 700;
+}
