@@ -57,6 +57,9 @@
     </nav>
 
     <div class="bar-tools">
+      <button type="button" id="recruiter-toggle-btn" class="hud-btn hud-btn-recruiter" title="Switch to 60-Second Recruiter Executive View">
+        <span>⚡</span> 60s RECRUITER
+      </button>
       <button type="button" id="sfx-toggle-btn" class="hud-btn" title="Toggle Futuristic Audio SFX">
         <span>🔊</span> SFX: ON
       </button>
@@ -65,6 +68,44 @@
   </header>
 
   <main>
+    <!-- 60-Second Recruiter Mode Executive Banner -->
+    <section id="recruiter-banner" class="recruiter-banner" aria-label="60-Second Recruiter Executive Summary">
+      <div class="recruiter-banner-top">
+        <div>
+          <span class="recruiter-badge">⚡ 60-SECOND RECRUITER EXECUTIVE VIEW</span>
+          <h2>JATIN — Backend, Distributed Systems &amp; AI/ML Engineer</h2>
+          <p class="recruiter-sub">2nd-Year CS (AIML) @ BMU Rohtak • Founder @ Nexora (@nexora_engineeringx) • Open for Paid SDE Internships</p>
+        </div>
+        <button type="button" id="recruiter-exit-btn" class="btn btn-pill" style="background:#1e293b; color:#f8fafc; border-color:#475569;">✖ Exit 60s Mode</button>
+      </div>
+
+      <div class="recruiter-kpis">
+        <div class="recruiter-kpi">
+          <span class="recruiter-kpi-val">7 Systems</span>
+          <span class="recruiter-kpi-lbl">C++20, Kafka, RAG &amp; APIs</span>
+        </div>
+        <div class="recruiter-kpi">
+          <span class="recruiter-kpi-val">10k+ req/s</span>
+          <span class="recruiter-kpi-lbl">Event-Driven Architecture</span>
+        </div>
+        <div class="recruiter-kpi">
+          <span class="recruiter-kpi-val">~14ms P99</span>
+          <span class="recruiter-kpi-lbl">Redis + PostgreSQL Tuning</span>
+        </div>
+        <div class="recruiter-kpi">
+          <span class="recruiter-kpi-val">Weekly CP</span>
+          <span class="recruiter-kpi-lbl">Codeforces &amp; C++20 DSA</span>
+        </div>
+      </div>
+
+      <div class="recruiter-actions">
+        <button type="button" class="btn btn-lime btn-pill" onclick="if(window.resumeModal){window.resumeModal.open(); setTimeout(()=>window.print(), 300);}">🖨️ 1-Click Resume PDF</button>
+        <button type="button" class="btn btn-pill copy-email-trigger" data-email="jatinjangra272@gmail.com">📫 Copy Gmail (jatinjangra272@gmail.com)</button>
+        <a class="btn btn-pill" href="https://github.com/jatinjangra123beep" target="_blank" rel="noopener">🔗 GitHub</a>
+        <a class="btn btn-pill" href="https://linkedin.com/in/jatinjangra123beep" target="_blank" rel="noopener">💼 LinkedIn</a>
+      </div>
+    </section>
+
     <!-- Hero Section -->
     <section class="hero" aria-label="Hero Introduction">
       <div class="card intro tilt-card">
@@ -193,7 +234,7 @@
 
       <div class="grid2">
         <!-- Project 1: Memory Profiler -->
-        <article class="card p1 project-card tilt-card" data-category="C++ &amp; Systems">
+        <article class="card p1 project-card tilt-card recruiter-top" data-category="C++ &amp; Systems">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
             <h3>Custom C++ Memory Profiler &amp; Leak Detector</h3>
             <span style="background:var(--ink); color:var(--lime); padding:2px 8px; border-radius:4px; font-family:var(--font-mono); font-size:0.75rem; font-weight:700; white-space:nowrap;">C++ CORE</span>
@@ -308,7 +349,7 @@
         </article>
 
         <!-- Project 6: Real-Time Streaming Analytics -->
-        <article class="card p3 project-card tilt-card" data-category="Backend &amp; Distributed">
+        <article class="card p3 project-card tilt-card recruiter-top" data-category="Backend &amp; Distributed">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
             <h3>Real-Time Streaming Analytics Platform</h3>
             <span style="background:var(--ink); color:var(--sun); padding:2px 8px; border-radius:4px; font-family:var(--font-mono); font-size:0.75rem; font-weight:700; white-space:nowrap;">KAFKA &amp; STREAMING</span>
@@ -331,7 +372,7 @@
         </article>
 
         <!-- Project 7: Intelligent Document Search (RAG) -->
-        <article class="card p4 project-card tilt-card" data-category="AI/ML Specialization">
+        <article class="card p4 project-card tilt-card recruiter-top" data-category="AI/ML Specialization">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
             <h3>Intelligent Document Search Engine (RAG)</h3>
             <span style="background:var(--ink); color:var(--cyan); padding:2px 8px; border-radius:4px; font-family:var(--font-mono); font-size:0.75rem; font-weight:700; white-space:nowrap;">AI/ML DEEP DIVE</span>
@@ -353,6 +394,85 @@
             <a href="https://github.com/jatinjangra123beep" target="_blank" rel="noopener">Code</a>
           </div>
         </article>
+      </div>
+    </section>
+
+    <!-- Interactive System Design Simulator -->
+    <section id="system-simulator" aria-label="Interactive System Design Simulator">
+      <div class="label-wrap">
+        <h2 class="label">⚡ Live System Design Simulator</h2>
+        <span class="label-sub">CLIENT → API → REDIS → KAFKA → POSTGRESQL</span>
+      </div>
+
+      <div class="sim-card">
+        <div class="sim-top">
+          <div style="font-family:var(--font-mono); font-size:12px; color:#94a3b8;">
+            Click controls to watch <strong style="color:var(--lime);">cache fallback</strong>, <strong style="color:var(--sun);">Kafka burst buffering</strong>, and P99 latency live.
+          </div>
+          <div class="sim-controls">
+            <button type="button" id="sim-normal" class="sim-btn active">● Normal (1k req/s)</button>
+            <button type="button" id="sim-spike" class="sim-btn">🔥 Simulate 10k req/s</button>
+            <button type="button" id="sim-kill-redis" class="sim-btn danger">💥 Kill Redis</button>
+            <button type="button" id="sim-reset" class="sim-btn">↺ Reset</button>
+          </div>
+        </div>
+
+        <div class="sim-metrics">
+          <div class="sim-metric">
+            <span class="sim-metric-label">Throughput</span>
+            <span id="sim-rps" class="sim-metric-val">1,150 req/s</span>
+          </div>
+          <div class="sim-metric">
+            <span class="sim-metric-label">P99 Latency</span>
+            <span id="sim-p99" class="sim-metric-val">14 ms</span>
+          </div>
+          <div class="sim-metric">
+            <span class="sim-metric-label">Redis Cache Hit</span>
+            <span id="sim-cache" class="sim-metric-val">94%</span>
+          </div>
+          <div class="sim-metric">
+            <span class="sim-metric-label">Kafka Queue Lag</span>
+            <span id="sim-lag" class="sim-metric-val">4 msgs</span>
+          </div>
+        </div>
+
+        <div class="sim-pipeline" aria-label="Architecture Flow Diagram">
+          <div id="sim-node-client" class="sim-node healthy">
+            <span class="sim-node-icon">🌐</span>
+            <span class="sim-node-title">Clients</span>
+            <span class="sim-node-sub">HTTP / REST</span>
+          </div>
+          <div class="sim-pipe" aria-hidden="true"></div>
+
+          <div id="sim-node-api" class="sim-node healthy">
+            <span class="sim-node-icon">⚙️</span>
+            <span class="sim-node-title">Node + TS API</span>
+            <span class="sim-node-sub">Rate Limit &amp; Auth</span>
+          </div>
+          <div class="sim-pipe" aria-hidden="true"></div>
+
+          <div id="sim-node-redis" class="sim-node healthy">
+            <span class="sim-node-icon">⚡</span>
+            <span class="sim-node-title">Redis Cache</span>
+            <span id="sim-sub-redis" class="sim-node-sub">94% CACHE HIT</span>
+          </div>
+          <div class="sim-pipe" aria-hidden="true"></div>
+
+          <div id="sim-node-kafka" class="sim-node healthy">
+            <span class="sim-node-icon">📨</span>
+            <span class="sim-node-title">Kafka Broker</span>
+            <span id="sim-sub-kafka" class="sim-node-sub">ASYNC STREAM</span>
+          </div>
+          <div class="sim-pipe" aria-hidden="true"></div>
+
+          <div id="sim-node-pg" class="sim-node healthy">
+            <span class="sim-node-icon">🐘</span>
+            <span class="sim-node-title">PostgreSQL</span>
+            <span id="sim-sub-pg" class="sim-node-sub">INDEXED WRITES</span>
+          </div>
+        </div>
+
+        <div id="sim-log" class="sim-log"></div>
       </div>
     </section>
 
@@ -447,7 +567,7 @@
         <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:8px;">
           <button type="button" class="btn btn-primary btn-pill open-resume-btn">🔍 Open Interactive Resume</button>
           <button type="button" class="btn btn-lime btn-pill" onclick="if(window.resumeModal){window.resumeModal.open(); setTimeout(()=>window.print(), 300);}">🖨️ Download / Print PDF</button>
-          <button type="button" class="btn btn-pill copy-email-trigger" data-email="jatin.dev@example.com">📫 Copy Recruiter Email</button>
+          <button type="button" class="btn btn-pill copy-email-trigger" data-email="jatinjangra272@gmail.com">📫 Copy Recruiter Email</button>
         </div>
       </div>
     </section>
@@ -540,6 +660,10 @@
           Rejecting shallow tutorials. Progressing systematically: C++ foundations → OS &amp; DBMS systems depth → Node/TS backend core → Distributed systems (Kafka, Redis) → Dedicated AI/ML specialization.
         </li>
         <li>
+          <b>Startup Thinking: Nexora (<a href="https://www.instagram.com/nexora_engineeringx/" target="_blank" rel="noopener" style="color:var(--ink); text-decoration:underline;">@nexora_engineeringx</a>)</b>
+          Building with a founder &amp; systems-first mindset — turning deep backend architecture, distributed reliability, and applied AI/ML into real-world engineering products rather than surface-level demos.
+        </li>
+        <li>
           <b>Now: Continuous Building &amp; Early Outreach</b>
           Solving weekly Codeforces contests, building progressive milestone systems, and actively reaching out to engineering teams for paid SDE internships.
         </li>
@@ -618,9 +742,10 @@
         <p>Hiring for a paid SDE internship, or want to discuss distributed backend systems, C++ memory profilers, or AI/ML pipelines? Send me a message directly or connect via handles below.</p>
         
         <div class="btns">
-          <button type="button" id="copy" class="copy-email-trigger" data-email="jatin.dev@example.com">📋 Copy Recruiter Email</button>
+          <button type="button" id="copy" class="copy-email-trigger" data-email="jatinjangra272@gmail.com">📋 Copy Recruiter Email</button>
           <a href="https://github.com/jatinjangra123beep" target="_blank" rel="noopener">GitHub</a>
           <a href="https://linkedin.com/in/jatinjangra123beep" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://www.instagram.com/nexora_engineeringx/" target="_blank" rel="noopener">Nexora (IG)</a>
           <a href="https://leetcode.com/u/jatinjangra123beep" target="_blank" rel="noopener">LeetCode</a>
         </div>
       </div>
@@ -709,9 +834,10 @@
           </div>
           <div class="resume-contact-list">
             <span>📍 BMU Rohtak, Haryana, India</span>
-            <span>✉️ jatin.dev@example.com</span>
+            <span>✉️ jatinjangra272@gmail.com</span>
             <span>🔗 github.com/jatinjangra123beep</span>
             <span>💼 linkedin.com/in/jatinjangra123beep</span>
+            <span>🚀 @nexora_engineeringx</span>
             <span>🏆 leetcode.com/u/jatinjangra123beep</span>
           </div>
         </header>
@@ -857,14 +983,57 @@
   </div>
 </div>
 
+<!-- 3D Omnitrix Ben 10 Assistant -->
+<button type="button" id="ben10-launcher" class="ben10-launcher" aria-expanded="false" aria-controls="ben10-panel">
+  <span class="omnitrix-dial" aria-hidden="true"></span>
+  <span class="ben10-launcher-text">
+    <span>BEN 10 AI</span>
+    <span class="ben10-launcher-sub">ASK OMNITRIX</span>
+  </span>
+</button>
+
+<section id="ben10-panel" class="ben10-panel" role="dialog" aria-label="3D Ben 10 Portfolio Assistant">
+  <header class="ben10-header">
+    <div class="ben10-header-left">
+      <span class="ben10-status-dot"></span>
+      <span>OMNITRIX ASSISTANT // BEN-10</span>
+    </div>
+    <div class="ben10-header-actions">
+      <button type="button" id="ben10-alien-mode" class="ben10-voice-btn" title="Cycle Omnitrix Alien Theme">⚡ ALIEN</button>
+      <button type="button" id="ben10-voice-toggle" class="ben10-voice-btn" title="Toggle Ben 10 Voice (TTS)">🔊 VOICE</button>
+      <button type="button" id="ben10-close" class="ben10-close" aria-label="Close Ben 10 Assistant">✕</button>
+    </div>
+  </header>
+
+  <div id="ben10-stage" class="ben10-stage">
+    <div class="ben10-stage-hud">
+      <span>HERO_UNIT: TENNYSON_V2</span>
+      <span>MODE: PORTFOLIO_GUIDE</span>
+    </div>
+    <span class="ben10-stage-hint">Drag to rotate 3D</span>
+  </div>
+
+  <div id="ben10-messages" class="ben10-messages" aria-live="polite"></div>
+
+  <div id="ben10-chips" class="ben10-chips" aria-label="Quick Questions"></div>
+
+  <form id="ben10-form" class="ben10-input-row">
+    <input id="ben10-input" class="ben10-input" type="text" placeholder="Ask about Jatin's projects, stack, resume..." autocomplete="off">
+    <button type="submit" class="ben10-send">SEND</button>
+  </form>
+</section>
+
 <!-- Core Modular JavaScript Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/terminal.js"></script>
 <script src="js/drawing.js"></script>
 <script src="js/resume.js"></script>
 <script src="js/notes.js"></script>
 <script src="js/projects.js"></script>
+<script src="js/simulator.js"></script>
 <script src="js/app.js"></script>
+<script src="js/ben10-bot.js"></script>
 <script src="main.js"></script>
 
 </body>

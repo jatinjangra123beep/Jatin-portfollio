@@ -108,9 +108,10 @@
 `,
 
     contact: () => `
-<span class="term-out-cmd">Email:</span> jatin.dev@example.com (or click 'Copy Email' button)
+<span class="term-out-cmd">Email:</span> jatinjangra272@gmail.com (or click 'Copy Email' button)
 <span class="term-out-cmd">GitHub:</span> https://github.com/jatinjangra123beep
 <span class="term-out-cmd">LinkedIn:</span> https://linkedin.com/in/jatinjangra123beep
+<span class="term-out-cmd">Nexora Startup:</span> https://www.instagram.com/nexora_engineeringx/
 <span class="term-out-cmd">LeetCode:</span> https://leetcode.com/u/jatinjangra123beep
 `,
 

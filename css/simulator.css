@@ -1,0 +1,253 @@
+/* ==========================================================================
+   INTERACTIVE SYSTEM DESIGN SIMULATOR
+   Live architecture telemetry: Client -> API -> Redis -> Kafka -> PostgreSQL
+   ========================================================================== */
+
+.sim-card {
+  background: linear-gradient(160deg, #0b101b 0%, #111827 100%);
+  color: #f8fafc;
+  border: var(--border-thick);
+  border-color: var(--ink);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  gap: 20px;
+}
+
+.sim-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.sim-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sim-btn {
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 2px solid #2b3b55;
+  background: #172133;
+  color: #e2e8f0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.sim-btn:hover {
+  border-color: var(--lime);
+  color: var(--lime);
+  transform: translateY(-2px);
+}
+
+.sim-btn.active {
+  background: var(--lime);
+  color: #091018;
+  border-color: var(--lime);
+  box-shadow: 0 0 16px rgba(180, 247, 40, 0.4);
+}
+
+.sim-btn.danger.active {
+  background: var(--red);
+  color: #ffffff;
+  border-color: var(--red);
+  box-shadow: 0 0 16px rgba(255, 59, 92, 0.45);
+}
+
+/* Live Telemetry Strip */
+.sim-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sim-metric {
+  background: #0d1422;
+  border: 1.5px solid #233044;
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sim-metric-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: #94a3b8;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sim-metric-val {
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--lime);
+  transition: color 0.2s ease;
+}
+
+.sim-metric-val.warn {
+  color: var(--sun);
+}
+
+.sim-metric-val.crit {
+  color: var(--red);
+}
+
+/* Architecture Pipeline Diagram */
+.sim-pipeline {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 14px;
+  background: #080c15;
+  border: 1.5px solid #1e293b;
+  border-radius: 18px;
+  overflow-x: auto;
+}
+
+.sim-node {
+  background: #131c2e;
+  border: 2px solid #2a3a54;
+  border-radius: 14px;
+  padding: 14px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 110px;
+  transition: all 0.25s ease;
+}
+
+.sim-node.healthy {
+  border-color: rgba(180, 247, 40, 0.55);
+  box-shadow: 0 0 18px rgba(180, 247, 40, 0.12);
+}
+
+.sim-node.busy {
+  border-color: var(--sun);
+  box-shadow: 0 0 20px rgba(255, 190, 26, 0.25);
+}
+
+.sim-node.down {
+  border-color: var(--red);
+  background: rgba(255, 59, 92, 0.1);
+  box-shadow: 0 0 22px rgba(255, 59, 92, 0.3);
+  opacity: 0.78;
+}
+
+.sim-node-icon {
+  font-size: 1.5rem;
+}
+
+.sim-node-title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.sim-node-sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #94a3b8;
+}
+
+/* Animated Packet Pipe */
+.sim-pipe {
+  position: relative;
+  width: 44px;
+  height: 4px;
+  background: #1e293b;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.sim-pipe::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -18px;
+  width: 18px;
+  height: 100%;
+  background: var(--lime);
+  box-shadow: 0 0 10px var(--lime);
+  border-radius: 999px;
+  animation: sim-flow 1.2s linear infinite;
+}
+
+.sim-pipe.fast::after {
+  background: var(--sun);
+  box-shadow: 0 0 12px var(--sun);
+  animation-duration: 0.42s;
+}
+
+.sim-pipe.dead::after {
+  display: none;
+}
+
+@keyframes sim-flow {
+  0% { left: -18px; }
+  100% { left: 46px; }
+}
+
+/* Engineering Event Log */
+.sim-log {
+  background: #080c15;
+  border: 1.5px solid #1e293b;
+  border-left: 4px solid var(--lime);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #cbd5e1;
+  line-height: 1.55;
+}
+
+.sim-log strong {
+  color: var(--lime);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .sim-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sim-pipeline {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .sim-pipe {
+    width: 4px;
+    height: 24px;
+    margin: 0 auto;
+  }
+  .sim-pipe::after {
+    width: 100%;
+    height: 12px;
+    left: 0;
+    top: -12px;
+    animation: sim-flow-vert 1s linear infinite;
+  }
+  @keyframes sim-flow-vert {
+    0% { top: -12px; }
+    100% { top: 26px; }
+  }
+}
+
+@media (max-width: 540px) {
+  .sim-card {
+    padding: 16px;
+  }
+}

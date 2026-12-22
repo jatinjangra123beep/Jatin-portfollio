@@ -1,0 +1,138 @@
+/* ==========================================================================
+   60-SECOND RECRUITER MODE
+   Focused executive view: Top 3 Projects, Architecture Metrics, 1-Click PDF & Gmail
+   ========================================================================== */
+
+.hud-btn-recruiter {
+  background: rgba(180, 247, 40, 0.14);
+  color: var(--lime);
+  border-color: var(--lime);
+}
+
+body.recruiter-mode .hud-btn-recruiter {
+  background: var(--lime);
+  color: var(--ink);
+  box-shadow: 0 0 18px rgba(180, 247, 40, 0.55);
+}
+
+/* Executive Banner (hidden by default, shown in recruiter-mode) */
+.recruiter-banner {
+  display: none;
+  background: linear-gradient(135deg, #0b101b 0%, #131c2e 100%);
+  color: #f8fafc;
+  border: var(--border-thick);
+  border-color: var(--lime);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: 8px 8px 0 var(--lime), 0 18px 40px rgba(0, 0, 0, 0.45);
+  gap: 18px;
+  animation: msg-pop 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.recruiter-mode .recruiter-banner {
+  display: grid;
+}
+
+.recruiter-banner-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.recruiter-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(180, 247, 40, 0.16);
+  border: 1px solid var(--lime);
+  color: var(--lime);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.recruiter-banner h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.recruiter-sub {
+  color: #cbd5e1;
+  font-size: 0.96rem;
+  margin-top: 6px;
+}
+
+.recruiter-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.recruiter-kpi {
+  background: #0d1422;
+  border: 1.5px solid #26344b;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.recruiter-kpi-val {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--lime);
+}
+
+.recruiter-kpi-lbl {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: #94a3b8;
+}
+
+.recruiter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Hide exploratory sections in 60s Recruiter Mode */
+body.recruiter-mode .hero,
+body.recruiter-mode #system-simulator,
+body.recruiter-mode #whiteboard-section,
+body.recruiter-mode #journey,
+body.recruiter-mode #notes,
+body.recruiter-mode #education,
+body.recruiter-mode #projects .filter-tabs,
+body.recruiter-mode #projects .project-card:not(.recruiter-top) {
+  display: none !important;
+}
+
+body.recruiter-mode #projects .grid2 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 1024px) {
+  .recruiter-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body.recruiter-mode #projects .grid2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .recruiter-banner {
+    padding: 18px;
+  }
+  .recruiter-kpis {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+}

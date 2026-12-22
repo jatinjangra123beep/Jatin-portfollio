@@ -39,6 +39,35 @@
     yearEl.textContent = new Date().getFullYear();
   }
 
+  // 60-Second Recruiter Mode Toggle
+  const recruiterToggleBtn = document.getElementById('recruiter-toggle-btn');
+  const recruiterExitBtn = document.getElementById('recruiter-exit-btn');
+
+  function setRecruiterMode(enabled) {
+    document.body.classList.toggle('recruiter-mode', enabled);
+    if (recruiterToggleBtn) {
+      recruiterToggleBtn.innerHTML = enabled ? '<span>✓</span> 60s MODE: ON' : '<span>⚡</span> 60s RECRUITER';
+      recruiterToggleBtn.setAttribute('aria-pressed', String(enabled));
+    }
+    if (enabled) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.toast) window.toast('60-Second Recruiter View enabled — Top 3 projects & Resume ready!', '⚡');
+      if (window.cyberAudio) window.cyberAudio.playSuccess();
+    } else {
+      if (window.toast) window.toast('Full Portfolio View restored', '🌐');
+      if (window.cyberAudio) window.cyberAudio.playBlip(520, 0.04);
+    }
+  }
+
+  if (recruiterToggleBtn) {
+    recruiterToggleBtn.addEventListener('click', () => {
+      setRecruiterMode(!document.body.classList.contains('recruiter-mode'));
+    });
+  }
+  if (recruiterExitBtn) {
+    recruiterExitBtn.addEventListener('click', () => setRecruiterMode(false));
+  }
+
   // Audio SFX Toggle
   const sfxToggleBtn = document.getElementById('sfx-toggle-btn');
   if (sfxToggleBtn && window.cyberAudio) {
@@ -59,7 +88,7 @@
   // Copy Email Buttons
   document.querySelectorAll('.copy-email-trigger').forEach(btn => {
     btn.addEventListener('click', async () => {
-      const email = btn.getAttribute('data-email') || 'jatin.dev@example.com';
+      const email = btn.getAttribute('data-email') || 'jatinjangra272@gmail.com';
       try {
         await navigator.clipboard.writeText(email);
         const originalText = btn.textContent;
@@ -91,7 +120,7 @@
       window.toast(`Thanks ${name}! Opening mail client...`, '🚀');
       if (window.cyberAudio) window.cyberAudio.playSuccess();
 
-      const mailtoUrl = `mailto:jatin.dev@example.com?subject=Portfolio%20Inquiry%20from%20${encodeURIComponent(name)}&body=${encodeURIComponent(message + '\n\nFrom: ' + name + ' (' + email + ')')}`;
+      const mailtoUrl = `mailto:jatinjangra272@gmail.com?subject=Portfolio%20Inquiry%20from%20${encodeURIComponent(name)}&body=${encodeURIComponent(message + '\n\nFrom: ' + name + ' (' + email + ')')}`;
       setTimeout(() => {
         window.location.href = mailtoUrl;
       }, 500);
@@ -100,9 +129,11 @@
     });
   }
 
-  // 3D Tilt Effect on Interactive Cards
+  // 3D Tilt Effect on Interactive Cards (desktop/pointer devices only)
+  const canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
   const tiltCards = document.querySelectorAll('.tilt-card');
-  tiltCards.forEach(card => {
+  if (canHover) {
+    tiltCards.forEach(card => {
     card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect();
       const x = e.clientX - rect.left;
@@ -120,7 +151,8 @@
     card.addEventListener('mouseleave', () => {
       card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)';
     });
-  });
+    });
+  }
 
   // Generic Button Sound Effects
   document.querySelectorAll('button, .btn, .bar nav a, .links a').forEach(el => {

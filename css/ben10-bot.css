@@ -1,0 +1,522 @@
+/* ==========================================================================
+   OMNITRIX 3D BEN 10 ASSISTANT — PREMIUM CYBER-HUD EDITION
+   Floating bottom-left launcher + glassmorphic Omnitrix interface
+   ========================================================================== */
+
+/* Launcher Button (Premium Omnitrix Core) */
+.ben10-launcher {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 990;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 18px 8px 8px;
+  background: linear-gradient(135deg, #0b101b 0%, #111b29 100%);
+  color: #f8fafc;
+  border: 2.5px solid #263348;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(180, 247, 40, 0.25), 0 0 22px rgba(180, 247, 40, 0.25);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  backdrop-filter: blur(12px);
+  transition: transform 0.22s var(--ease-bounce), box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.ben10-launcher:hover {
+  transform: translateY(-3px) scale(1.02);
+  border-color: var(--cyan);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 26px rgba(0, 240, 255, 0.55), 0 0 12px rgba(142, 84, 233, 0.45);
+}
+
+.ben10-launcher:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Authentic Omnitrix Dial with Metallic Bezel & Hourglass Core */
+.omnitrix-dial {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #2a3342 0%, #0d121a 72%);
+  border: 3px solid #94a3b8;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.85), 0 0 16px rgba(180, 247, 40, 0.55);
+  animation: omnitrix-pulse 2.4s ease-in-out infinite;
+}
+
+/* Inner glowing green faceplate + hourglass */
+.omnitrix-dial::before {
+  content: '';
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #d9ff70 0%, var(--lime) 65%, #3f6212 100%);
+  clip-path: polygon(8% 8%, 92% 8%, 62% 50%, 92% 92%, 8% 92%, 38% 50%);
+  filter: drop-shadow(0 0 7px rgba(180, 247, 40, 0.95));
+  transition: transform 0.35s var(--ease-bounce);
+}
+
+/* Outer metallic Omnitrix ring notches */
+.omnitrix-dial::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px dashed rgba(180, 247, 40, 0.55);
+  animation: omnitrix-spin 14s linear infinite;
+  pointer-events: none;
+}
+
+.ben10-launcher:hover .omnitrix-dial::before {
+  transform: scale(1.1) rotate(90deg);
+}
+
+@keyframes omnitrix-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes omnitrix-pulse {
+  0%, 100% { box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.85), 0 0 12px rgba(180, 247, 40, 0.4); }
+  50% { box-shadow: inset 0 0 8px rgba(180, 247, 40, 0.5), 0 0 24px rgba(180, 247, 40, 0.85); }
+}
+
+.ben10-launcher-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.2;
+}
+
+.ben10-launcher-sub {
+  font-size: 9.5px;
+  color: var(--lime);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* Expandable Premium Chat Window */
+.ben10-panel {
+  position: fixed;
+  bottom: 88px;
+  left: 24px;
+  z-index: 995;
+  width: 415px;
+  max-width: calc(100vw - 32px);
+  height: 610px;
+  max-height: calc(100dvh - 115px);
+  background: rgba(11, 16, 27, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 2px solid rgba(180, 247, 40, 0.35);
+  border-radius: 22px;
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(0, 240, 255, 0.12),
+    0 0 42px rgba(180, 247, 40, 0.16);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform, opacity;
+  transform: translateY(18px) scale(0.96);
+  transform-origin: bottom left;
+  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.24s;
+}
+
+.ben10-panel.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.ben10-panel:hover {
+  border-color: rgba(0, 240, 255, 0.55);
+  box-shadow:
+    0 26px 68px rgba(0, 0, 0, 0.76),
+    0 0 0 1px rgba(142, 84, 233, 0.35),
+    0 0 36px rgba(0, 240, 255, 0.22);
+}
+
+/* Header */
+.ben10-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  background: linear-gradient(90deg, #0b1019 0%, #121d2b 100%);
+  color: #f8fafc;
+  border-bottom: 1.5px solid rgba(180, 247, 40, 0.28);
+}
+
+.ben10-header-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.ben10-status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 10px var(--lime), 0 0 18px rgba(180, 247, 40, 0.6);
+  animation: omnitrix-pulse 1.8s infinite;
+}
+
+.ben10-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ben10-voice-btn {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(180, 247, 40, 0.55);
+  background: rgba(180, 247, 40, 0.12);
+  color: var(--lime);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.ben10-voice-btn.muted {
+  border-color: rgba(148, 163, 184, 0.35);
+  background: rgba(255, 255, 255, 0.04);
+  color: #94a3b8;
+}
+
+.ben10-voice-btn:hover {
+  background: linear-gradient(135deg, var(--cyan) 0%, var(--violet) 100%);
+  color: #ffffff;
+  border-color: var(--cyan);
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.45);
+}
+
+.ben10-close {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e2e8f0;
+  font-weight: 800;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all 0.15s ease;
+}
+
+.ben10-close:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: #ffffff;
+}
+
+/* 3D Hologram Stage with Omnitrix Radar Grid */
+.ben10-stage {
+  position: relative;
+  height: 215px;
+  flex-shrink: 0;
+  background:
+    radial-gradient(circle at 50% 52%, rgba(22, 163, 74, 0.28) 0%, rgba(11, 24, 22, 0.92) 56%, #060910 100%);
+  border-bottom: 1.5px solid rgba(180, 247, 40, 0.25);
+  overflow: hidden;
+  cursor: grab;
+}
+
+.ben10-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(180, 247, 40, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(180, 247, 40, 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+  pointer-events: none;
+}
+
+.ben10-stage:active {
+  cursor: grabbing;
+}
+
+.ben10-stage canvas {
+  position: relative;
+  z-index: 1;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.ben10-stage-hud {
+  position: absolute;
+  top: 9px;
+  left: 12px;
+  right: 12px;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgba(180, 247, 40, 0.9);
+  text-shadow: 0 0 8px rgba(180, 247, 40, 0.5);
+}
+
+.ben10-stage-hint {
+  position: absolute;
+  bottom: 8px;
+  right: 10px;
+  z-index: 2;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: rgba(248, 250, 252, 0.78);
+  background: rgba(9, 14, 24, 0.72);
+  backdrop-filter: blur(6px);
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(180, 247, 40, 0.35);
+}
+
+/* Fallback if WebGL unavailable */
+.ben10-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--lime);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+/* Messages Stream (Sleek Dark Cyber-Glass) */
+.ben10-messages {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: linear-gradient(180deg, #0d1422 0%, #0a101b 100%);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(180, 247, 40, 0.4) transparent;
+}
+
+.ben10-msg {
+  max-width: 90%;
+  padding: 11px 14px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  line-height: 1.58;
+  letter-spacing: 0.01em;
+  word-wrap: break-word;
+  animation: msg-pop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes msg-pop {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.ben10-msg.bot {
+  align-self: flex-start;
+  background: #152033;
+  color: #f1f5f9;
+  border: 1px solid rgba(180, 247, 40, 0.28);
+  border-left: 3.5px solid var(--lime);
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+.ben10-msg.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #b4f728 0%, #86efac 100%);
+  color: #091018;
+  font-weight: 600;
+  border: 1px solid var(--lime);
+  border-bottom-right-radius: 4px;
+  box-shadow: 0 4px 14px rgba(180, 247, 40, 0.2);
+}
+
+.ben10-msg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.ben10-action-btn {
+  padding: 4px 11px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  background: rgba(180, 247, 40, 0.14);
+  color: var(--lime);
+  border: 1.5px solid rgba(180, 247, 40, 0.55);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ben10-action-btn:hover {
+  background: linear-gradient(135deg, var(--cyan) 0%, var(--violet) 100%);
+  color: #ffffff;
+  border-color: var(--cyan);
+  transform: translateY(-1px);
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.5);
+}
+
+/* Templated Quick-Question Chips */
+.ben10-chips {
+  display: flex;
+  gap: 6px;
+  padding: 9px 11px;
+  overflow-x: auto;
+  background: #0c121e;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  scrollbar-width: thin;
+  scrollbar-color: #2c3c55 transparent;
+}
+
+.ben10-chip {
+  flex-shrink: 0;
+  padding: 5px 11px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  background: #172133;
+  color: #cbd5e1;
+  border: 1px solid #2b3b55;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ben10-chip:hover {
+  background: rgba(0, 240, 255, 0.14);
+  color: var(--cyan);
+  border-color: var(--cyan);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.28);
+  transform: translateY(-1px);
+}
+
+/* Input Bar */
+.ben10-input-row {
+  display: flex;
+  gap: 8px;
+  padding: 10px 11px;
+  background: #0a0f19;
+  border-top: 1.5px solid rgba(180, 247, 40, 0.22);
+}
+
+.ben10-input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1.5px solid #25344a;
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  background: #141d2d;
+  color: #f8fafc;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ben10-input::placeholder {
+  color: #64748b;
+}
+
+.ben10-input:focus {
+  border-color: var(--lime);
+  box-shadow: 0 0 0 2px rgba(180, 247, 40, 0.22);
+}
+
+.ben10-send {
+  padding: 9px 15px;
+  background: var(--lime);
+  color: #091018;
+  border: none;
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 0 14px rgba(180, 247, 40, 0.35);
+  transition: transform 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+}
+
+.ben10-send:hover {
+  background: var(--cyan);
+  box-shadow: 0 0 16px rgba(0, 240, 255, 0.5);
+  transform: translateY(-1px);
+}
+
+.ben10-send:active {
+  transform: translateY(1px);
+}
+
+/* Tablet & Mobile Responsive Adjustments */
+@media (max-width: 1024px) {
+  .ben10-panel {
+    width: 380px;
+    height: 560px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ben10-launcher {
+    bottom: 14px;
+    left: 12px;
+    padding: 5px 12px 5px 5px;
+    gap: 8px;
+  }
+
+  .omnitrix-dial {
+    width: 36px;
+    height: 36px;
+  }
+
+  .omnitrix-dial::before {
+    width: 20px;
+    height: 20px;
+  }
+
+  .ben10-panel {
+    left: 10px;
+    right: 10px;
+    bottom: 68px;
+    width: auto;
+    max-width: none;
+    height: 76dvh;
+    max-height: calc(100dvh - 84px);
+    border-radius: 18px;
+  }
+
+  .ben10-stage {
+    height: 175px;
+  }
+}

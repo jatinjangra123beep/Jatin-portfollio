@@ -300,7 +300,7 @@
   margin-top: 8px;
 }
 
-.open {
+a.open {
   background: var(--paper);
   border: var(--border-thick);
   border-radius: var(--radius-pill);
@@ -315,7 +315,7 @@
   transition: transform 0.15s var(--ease-snappy), box-shadow 0.15s, background-color 0.15s;
 }
 
-.open:hover {
+a.open:hover {
   background: var(--lime);
   transform: translate(2px, 2px);
   box-shadow: var(--shadow-press);
@@ -903,15 +903,74 @@ footer {
   font-size: 1.2rem;
 }
 
-/* Responsive adjustments */
-@media (max-width: 900px) {
-  .hero, .contact-section {
+/* Responsive adjustments (PC, Tablet, Mobile) */
+@media (max-width: 1024px) {
+  .hero {
     grid-template-columns: 1fr;
   }
+  .grid3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .contact-section {
+    grid-template-columns: 1fr;
+  }
+  .bar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 640px) {
   .grid3, .grid2 {
     grid-template-columns: 1fr;
   }
   .bar {
     position: static;
+    padding: 10px 12px;
+  }
+  nav {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+  }
+  nav a {
+    flex-shrink: 0;
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+  .card {
+    padding: 18px;
+    border-radius: 18px;
+  }
+  .intro h1 {
+    font-size: clamp(1.65rem, 7vw, 2.2rem);
+  }
+  .quick-dock {
+    bottom: 14px;
+    right: 12px;
+    gap: 8px;
+  }
+  .dock-btn {
+    width: 42px;
+    height: 42px;
+    font-size: 16px;
+  }
+  .modal-window {
+    width: 95vw;
+    max-height: 90dvh;
+  }
+  .toast-container {
+    right: 12px;
+    left: 12px;
+    top: 12px;
+  }
+}
+
+/* Smooth scrolling on touch devices without 3D tilt jitter */
+@media (hover: none) {
+  .tilt-card:hover {
+    transform: none !important;
   }
 }

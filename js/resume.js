@@ -53,7 +53,7 @@
 • Problem Solving: C++ (STL, 300+ LeetCode & Codeforces), Solid OS & DBMS Foundations
 • Engineering Ethos: Provable, verifiable self-built systems beat pedigree every time
 • Tech Stack: C++, TypeScript/Node.js, Python, PostgreSQL, Redis, Docker, Kafka, RAG
-• Email: jatin.dev@example.com | GitHub: github.com/jatinjangra123beep`;
+• Email: jatinjangra272@gmail.com | GitHub: github.com/jatinjangra123beep | Nexora: @nexora_engineeringx`;
 
       try {
         await navigator.clipboard.writeText(summaryText);
